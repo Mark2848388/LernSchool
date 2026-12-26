@@ -1,18 +1,16 @@
-name: Lernova CI
+name: LERNOVA CI
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check JavaScript syntax
-        run: node --check app.js
-      - name: Check static app files
-        run: test -s index.html && test -s app.js && test -s styles.css
+      - run: node --check app.js
+      - run: test -s index.html && test -s app.js && test -s styles.css
