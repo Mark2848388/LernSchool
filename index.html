@@ -1,1 +1,48 @@
-<!doctype html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#090812"/><meta name="description" content="Lernova — персональная AI-платформа для обучения и подготовки к экзаменам."/><title>Lernova — учись умнее</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090812" />
+    <meta name="description" content="Lernova — персональная AI-платформа для обучения и подготовки к экзаменам." />
+    <title>Lernova — учись умнее</title>
+    <style>
+      html,body{margin:0;min-height:100%;background:#090812;color:#f5f2fb;font-family:Arial,sans-serif}
+      #root{min-height:100vh}
+      .boot-error{max-width:620px;margin:12vh auto;padding:24px;color:#f5f2fb;background:#141220;border:1px solid #ffffff22;border-radius:16px;box-sizing:border-box}
+      .boot-error h1{font-size:20px;margin:0 0 12px}.boot-error p{color:#aaa3b8;line-height:1.6;font-size:14px}
+      .boot-error code{color:#c8a9ff;overflow-wrap:anywhere}
+    </style>
+    <script>
+      (function () {
+        function showBootError(message) {
+          var root = document.getElementById('root');
+          if (!root || root.dataset.appMounted === 'true') return;
+          root.innerHTML = '<section class="boot-error"><h1>LERNOVA не удалось запустить</h1><p>Страница открылась, но приложение не смогло загрузить или выполнить JavaScript.</p><p><b>Диагностика:</b> <code></code></p><p>Обнови страницу. Если ошибка повторится, отправь этот экран разработчику.</p></section>';
+          var code = root.querySelector('code');
+          if (code) code.textContent = message;
+        }
+        window.addEventListener('error', function (event) {
+          if (event.target && (event.target.tagName === 'SCRIPT' || event.target.tagName === 'LINK')) {
+            showBootError('Не загрузился ресурс: ' + (event.target.src || event.target.href || 'unknown'));
+          } else if (event.message) {
+            showBootError(event.message);
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (event) {
+          showBootError(event.reason && (event.reason.message || String(event.reason)) || 'Неизвестная ошибка JavaScript');
+        });
+        window.setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && !root.dataset.appMounted && !root.textContent.trim()) {
+            showBootError('Точка входа приложения не выполнилась за 10 секунд.');
+          }
+        }, 10000);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
